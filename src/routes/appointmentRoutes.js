@@ -1,23 +1,15 @@
-<<<<<<< HEAD
 const express = require('express');
 const router = express.Router();
 const appointmentController = require('../controllers/appointmentController');
+//HU 3 
+const { isAuthenticated, isVet } = require('../middlewares/authMiddleware');
 
 router.get('/', appointmentController.getAllAppointments);
 router.get('/create', appointmentController.getCreateForm);
 router.post('/create', appointmentController.createAppointment);
-router.post('/delete/:id', appointmentController.deleteAppointment);
+//HU3, Solo usuarios autenticados pueden eliminar.
+router.post('/delete/:id', isAuthenticated, appointmentController.deleteAppointment);
+//HU4, Solo usuarios autenticados 
+router.get('/historial/:petId',  isAuthenticated, appointmentController.getMedicalHistory);
 
 module.exports = router;
-=======
-const express = require('express');
-const router = express.Router();
-const appointmentController = require('../controllers/appointmentController');
-
-router.get('/', appointmentController.getAllAppointments);
-router.get('/create', appointmentController.getCreateForm);
-router.post('/create', appointmentController.createAppointment);
-router.post('/delete/:id', appointmentController.deleteAppointment);
-
-module.exports = router;
->>>>>>> 0cffe9f33155ef4f0ecd21ecfc624089b2682cbc
